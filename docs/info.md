@@ -15,12 +15,16 @@ The produced chirp will be the digital rapresentation of the input Byte in LoRa 
 
 <img src="additional/Megnevezetlen diagram.png" >
 
+https://tinytapeout.com/chips/ttsky25a/tt_um_matrag_chirp_top
+https://tinytapeout.github.io/tinytapeout-sky-25a/datasheet.pdf
 
 ## How to test
 Connect all Hardware.
 Connect and enable the 10 MHz clock stimulus.
 Power on: assert Reset input low.
 Send a UART byte and observe the data output.
+
+Testing material available in "ttsky-verilog-tt-chirp/test"
 
 ## External hardware
 
