@@ -1,47 +1,72 @@
-#Steps to perform testing ot TTSKY25a 320 Tiny Tapeout Chirp Modulator:
+# Steps to Perform Testing of TTSKY25a 320 Tiny Tapeout Chirp Modulator
 
-STEP+ Open TTSKY25a datasheet: https://tinytapeout.github.io/tinytapeout-sky-25a/datasheet.pdf
-STEP+ Open the digilent project (target: DIGITAL DISCOVERY) and verify that the software connets to a board.
-STEP+ Disconnect the Digital Discovery for safety
+- Open the TTSKY25a datasheet:
 
-STEP+ Connect the digital data signals (Inputs and Outputs) from TTSKY25a demo board to Digital Discovery board as follows:
-The Digital Discovery board produces these data outputs:
--UART TX (Digital Discovery DIO 0)(connected to TTsky25a UART RX - pin Input #0)
+  https://tinytapeout.github.io/tinytapeout-sky-25a/datasheet.pdf
 
-The Digital Discovery board receives as input these data outputs from TTSKY25a:
--Output #7 (MSB) (Digital Discovery DIO 16)(connected to TTsky25a - pin Output #7) 
--Output #6       (Digital Discovery DIO 11)(connected to TTsky25a - pin Output #6)
--Output #5       (Digital Discovery DIO 10)(connected to TTsky25a - pin Output #5)
--Output #4       (Digital Discovery DIO 9)(connected to TTsky25a - pin Output #4)
--Output #3       (Digital Discovery DIO 8)(connected to TTsky25a - pin Output #3)
--Output #2       (Digital Discovery DIO 3)(connected to TTsky25a - pin Output #2)
--Output #1       (Digital Discovery DIO 2)(connected to TTsky25a - pin Output #1)
--Output #0 (LSB) (Digital Discovery DIO 1)(connected to TTsky25a - pin Output #0)
+  Tiny Tapeout Chirp Modulator is on address #320
 
-Table of TTSKY25a I/O pins:
+- Open the Digilent project (target: **Digital Discovery**) and verify that the software connects to a board.
 
-| #   		| Input    	| Output    		| Bidirectional 		|
-| ------ 	| ----- 	| ------- 			| o_done (Chirp Done)	|
-| 0 		| UART RX 	| o_data_0 (LSB) 	| -						|
-| 1 		| - 		| o_data_1 		 	| -						|
-| 2 		| - 		| o_data_2 		 	| -						|
-| 3 		| - 		| o_data_3 		 	| -						|
-| 4 		| - 		| o_data_4 		 	| -						|
-| 5 		| - 		| o_data_5 		 	| -						|
-| 6 		| - 		| o_data_6 		 	| -						|
-| 7 		| - 		| o_data_7 (MSB) 	| -						|
+- Open the waveforms project and verify that it loads correctly.
 
-STEP+ Connect the control signals from Digital Discovery board to TTSKY25a as follows:
-The Digital Discovery board produces these control outputs:
-- Clock (Digital Discovery DIO 3) (TTSKY25a pin clk, 10 MHz)
-- Reset (Digital Discovery DIO 4)(TTSKY25a pin rst_n, asserted Low before starting a data transaction) 
-- Enable(Digital Discovery DIO 11)(TTSKY25a pin ena, logic High)
+- Disconnect the Digital Discovery for safety.
 
+- Connect the digital data signals (inputs and outputs) from the TTSKY25a demo board to the Digital Discovery board as follows.
 
-STEP+ Check that "rst" will pulse low at the beginning on a data transaction (this should be already enabled as "PATTERN" in Digilent Waveforms SW)
-STEP+ Check that "ena" will be logic High constant (this should be already enabled as "PATTERN" in Digilent Waveforms SW)
-STEP+ Enable the 10 MHz clock stimulus from Digital Discovery board to TTSKY25a (this should be already enabled as "PATTERN" in Digilent Waveforms SW)
- 
-STEP+ Run the test pattern and logic in Digilent Waveforms SW using the button "RUN".
-STEP+ Record the result (the result screenshot TRIGGER should be already set as in Digilent Waveforms SW, using Digital Discovery DIO 0)
-STEP+ Save the Workspace file in Digilent Waveforms SW (CTRL+S)
+  The Digital Discovery board produces the following DATA output to the TTSKY25a demo board:
+
+   | Signal | Digital Discovery Pin | TTSKY25a Pin | Notes |
+  |--------|-----------------------|--------------|-------|
+  | UART TX | DIO 0                 | `Input #0` |     9600 baud, parity N, Stop 1      |
+
+  The Digital Discovery board produces the following CONTROL outputs:
+
+  | Signal | Digital Discovery Pin | TTSKY25a Pin | Notes |
+  |--------|-----------------------|--------------|-------|
+  | Clock | DIO 3 | `clk` | 10 MHz, 50% duty cycle|
+  | Reset | DIO 4 | `rst_n` | Asserted Low before starting a data transaction on the UART input |
+  | Enable | DIO 11 | `ena` | Constant logic High |
+
+  The Digital Discovery board receives the following INPUTS from the TTSKY25a demo board:
+
+  | TTSKY25a Output | Digital Discovery Pin |Notes |
+  |-----------------|----------------------|-------|
+  | Output #7 (MSB) | DIO 16 | digital Chirp output MSB (output format is unsigned integer)|
+  | Output #6 | DIO 11 |  |
+  | Output #5 | DIO 10 |  |
+  | Output #4 | DIO 9 | |
+  | Output #3 | DIO 8 | |
+  | Output #2 | DIO 3 | |
+  | Output #1 | DIO 2 |  |
+  | Output #0 (LSB) | DIO 1 | digital Chirp output LSB |
+  | Bidirectional #7 | DIO 0 |  Chirp done active Low at the end of the chirp sequence|
+
+ TTSKY25a (Project #320) digital data I/O Pins Summary
+
+| Pin # | Input | Output | Bidirectional |
+|:-----:|-------|--------|---------------|
+| 0 | UART RX | o_data_0 (LSB) | - |
+| 1 | - | o_data_1 | - |
+| 2 | - | o_data_2 | - |
+| 3 | - | o_data_3 | - |
+| 4 | - | o_data_4 | - |
+| 5 | - | o_data_5 | - |
+| 6 | - | o_data_6 | - |
+| 7 | - | o_data_7 (MSB) | o_done (Chirp Done) |
+
+- Check that **rst** pulses Low at the beginning of a data transaction (this should already be enabled as a **PATTERN** in Digilent WaveForms software).
+
+- Check that **ena** remains at a constant logic High (this should already be enabled as a **PATTERN** in Digilent WaveForms software).
+
+- Enable the **10 MHz clock** stimulus from the Digital Discovery board to the TTSKY25a (this should already be enabled as a **PATTERN** in Digilent WaveForms software).
+
+- Run the test pattern and the Logic Analyzer in Digilent WaveForms software using the **Run** button.
+
+- Record the result. The Logic Analyzer trigger should already be configured in Digilent WaveForms software using **Digital Discovery DIO 0**.
+
+- Save the workspace file in Digilent WaveForms software (**Ctrl+S**).
+
+![Expected output](images/expected_output.jpg)
+
+![Control signals](images/logic_pattern_stimulus.jpg)
