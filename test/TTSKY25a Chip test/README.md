@@ -67,6 +67,6 @@
 
 - Save the workspace file in Digilent WaveForms software (**Ctrl+S**).
 
-![Expected output](images/expected_output.jpg)
+![Expected output](./images/expected_output.jpg)
 
-![Control signals](images/logic_pattern_stimulus.jpg)
+![Control signals](./images/logic_pattern_stimulus.jpg)
