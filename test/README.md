@@ -1,3 +1,10 @@
+This folder contains:
+
+- Pre silicon FPGA test (target Tang nano 9k) using digital discovery
+- Post Silicon (TTSKY25a chip) using digital discovery
+
+- Pre silicon testbench as follows (rtl, gate, post layout) automated TinyTapeout git flow:
+
 # Sample testbench for a Tiny Tapeout project
 
 This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
